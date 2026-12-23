@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доставка ролів</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #F8F9F9;
+        }
+        .header {
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+        .product-img {
+            width: 240px;
+            height: 160px;
+            object-fit: cover;
+            margin: 15px auto 0;
+            border-radius: 8px;
+        }
+        .item-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            min-height: 55px;
+        }
+        .details-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            width: 85%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .items {
+            background: #f2ede7;
+            border-radius: 8px;
+            width: 120px;
+            display: flex;
+            font-size: 18px;
+            height: 30px;
+            overflow: hidden;
+        }
+        .items__control {
+            width: 40px;
+            cursor: pointer;
+            transition: 0.2s ease-in;
+            text-align: center;
+            user-select: none;
+        }
+        .items__control:hover {
+            background: #eb5a1e;
+            color: #FFF;
+        }
+        .items__current {
+            width: 40px;
+            text-align: center;
+        }
+        .items.items--small {
+            width: 90px;
+            font-size: 16px;
+            height: 26px;
+        }
+        .items.items--small .items__control,
+        .items.items--small .items__current {
+            width: 30px;
+        }
+        .price {
+            text-align: left;
+        }
+        .price__weight {
+            color: #6c757d;
+            font-size: 80%;
+            line-height: 1;
+        }
+        .price__currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+        .cart-item {
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .cart-item__top {
+            display: flex;
+            align-items: flex-start;
+        }
+        .cart-item__img img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .cart-item__desc {
+            padding-left: 15px;
+            flex-grow: 1;
+        }
+        .cart-item__title {
+            font-size: 16px;
+            line-height: 1.2;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .cart-item__weight {
+            color: #6c757d;
+            font-size: 80%;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+        .cart-item__details {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .cart-item__details .price__currency {
+            font-size: 18px;
+            margin-left: 15px;
+        }
+        .cart-total {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .free {
+            color: #0EA107;
+        }
+        .total-price, .rouble {
+            color: #EB5A1E;
+        }
+        .none {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container text-center">
+            <div class="display-4">Доставка ролів</div>
+            <p class="lead">Оперативно та смачно</p>
+        </div>
+    </header>
+
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="card mb-4" data-id="01">
+                            <img class="product-img" src="https://images.pexels.com/photos/357756/pexels-photo-357756.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Філадельфія з лососем">
+                            <div class="card-body text-center">
+                                <h4 class="item-title">Філадельфія з лососем</h4>
+                                <p><small data-items-in-box class="text-muted">6 шт.</small></p>
+
+                                <div class="details-wrapper">
+                                    <div class="items counter-wrapper">
+                                        <div class="items__control" data-action="minus">-</div>
+                                        <div class="items__current" data-counter>1</div>
+                                        <div class="items__control" data-action="plus">+</div>
+                                    </div>
+
+                                    <div class="price">
+                                        <div class="price__weight">180г.</div>
+                                        <div class="price__currency">350 грн.</div>
+                                    </div>
+                                </div>
+
+                                <button data-cart type="button" class="btn btn-block btn-outline-warning w-100">+ у кошик</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-4" data-id="02">
+                            <img class="product-img" src="https://images.pexels.com/photos/2098085/pexels-photo-2098085.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Футомак з лососем">
+                            <div class="card-body text-center">
+                                <h4 class="item-title">Футомак з лососем</h4>
+                                <p><small data-items-in-box class="text-muted">8 шт.</small></p>
+
+                                <div class="details-wrapper">
+                                    <div class="items counter-wrapper">
+                                        <div class="items__control" data-action="minus">-</div>
+                                        <div class="items__current" data-counter>1</div>
+                                        <div class="items__control" data-action="plus">+</div>
+                                    </div>
+
+                                    <div class="price">
+                                        <div class="price__weight">290г.</div>
+                                        <div class="price__currency">250 грн.</div>
+                                    </div>
+                                </div>
+
+                                <button data-cart type="button" class="btn btn-block btn-outline-warning w-100">+ у кошик</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-4" data-id="03">
+                            <img class="product-img" src="https://images.pexels.com/photos/2323398/pexels-photo-2323398.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Каліфорнія з вугром">
+                            <div class="card-body text-center">
+                                <h4 class="item-title">Каліфорнія з вугром</h4>
+                                <p><small data-items-in-box class="text-muted">8 шт.</small></p>
+
+                                <div class="details-wrapper">
+                                    <div class="items counter-wrapper">
+                                        <div class="items__control" data-action="minus">-</div>
+                                        <div class="items__current" data-counter>1</div>
+                                        <div class="items__control" data-action="plus">+</div>
+                                    </div>
+
+                                    <div class="price">
+                                        <div class="price__weight">240г.</div>
+                                        <div class="price__currency">320 грн.</div>
+                                    </div>
+                                </div>
+
+                                <button data-cart type="button" class="btn btn-block btn-outline-warning w-100">+ у кошик</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-4" data-id="04">
+                            <img class="product-img" src="https://images.pexels.com/photos/8951199/pexels-photo-8951199.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Запечений рол з креветкою">
+                            <div class="card-body text-center">
+                                <h4 class="item-title">Запечений рол з креветкою</h4>
+                                <p><small data-items-in-box class="text-muted">8 шт.</small></p>
+
+                                <div class="details-wrapper">
+                                    <div class="items counter-wrapper">
+                                        <div class="items__control" data-action="minus">-</div>
+                                        <div class="items__current" data-counter>1</div>
+                                        <div class="items__control" data-action="plus">+</div>
+                                    </div>
+
+                                    <div class="price">
+                                        <div class="price__weight">270г.</div>
+                                        <div class="price__currency">310 грн.</div>
+                                    </div>
+                                </div>
+
+                                <button data-cart type="button" class="btn btn-block btn-outline-warning w-100">+ у кошик</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-4" data-id="05">
+                            <img class="product-img" src="https://images.pexels.com/photos/2098143/pexels-photo-2098143.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Золотий дракон">
+                            <div class="card-body text-center">
+                                <h4 class="item-title">Золотий дракон</h4>
+                                <p><small data-items-in-box class="text-muted">8 шт.</small></p>
+
+                                <div class="details-wrapper">
+                                    <div class="items counter-wrapper">
+                                        <div class="items__control" data-action="minus">-</div>
+                                        <div class="items__current" data-counter>1</div>
+                                        <div class="items__control" data-action="plus">+</div>
+                                    </div>
+
+                                    <div class="price">
+                                        <div class="price__weight">285г.</div>
+                                        <div class="price__currency">390 грн.</div>
+                                    </div>
+                                </div>
+
+                                <button data-cart type="button" class="btn btn-block btn-outline-warning w-100">+ у кошик</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-4" data-id="06">
+                            <img class="product-img" src="https://images.pexels.com/photos/1148086/pexels-photo-1148086.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Макі з авокадо">
+                            <div class="card-body text-center">
+                                <h4 class="item-title">Макі з авокадо</h4>
+                                <p><small data-items-in-box class="text-muted">6 шт.</small></p>
+
+                                <div class="details-wrapper">
+                                    <div class="items counter-wrapper">
+                                        <div class="items__control" data-action="minus">-</div>
+                                        <div class="items__current" data-counter>1</div>
+                                        <div class="items__control" data-action="plus">+</div>
+                                    </div>
+
+                                    <div class="price">
+                                        <div class="price__weight">130г.</div>
+                                        <div class="price__currency">160 грн.</div>
+                                    </div>
+                                </div>
+
+                                <button data-cart type="button" class="btn btn-block btn-outline-warning w-100">+ у кошик</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Ваше замовлення</h5>
+                        
+                        <div data-cart-empty class="alert alert-secondary" role="alert">
+                            Кошик порожній
+                        </div>
+
+                        <div class="cart-wrapper"></div>
+
+                        <div class="cart-total">
+                            <p><span class="h5">Доставка:</span> <span class="delivery-cost free">безкоштовна</span></p>
+                            <p><span class="h5">До сплати:</span> <span class="total-price">0</span> <span class="rouble">грн.</span></p>
+                        </div>
+                    </div>
+
+                    <div id="order-form" class="card-body border-top none">
+                        <h5 class="card-title">Оформити замовлення</h5>
+                        <form>
+                            <div class="form-group mb-3">
+                                <input type="text" class="form-control" placeholder="Ваш номер телефону">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">ЗАМОВИТИ</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const cartWrapper = document.querySelector('.cart-wrapper');
+
+        function toggleCartStatus() {
+            const cartEmptyBadge = document.querySelector('[data-cart-empty]');
+            const orderForm = document.querySelector('#order-form');
+
+            if (cartWrapper.children.length > 0) {
+                cartEmptyBadge.classList.add('none');
+                if (orderForm) orderForm.classList.remove('none');
+            } else {
+                cartEmptyBadge.classList.remove('none');
+                if (orderForm) orderForm.classList.add('none');
+            }
+        }
+
+        function calcCartPrice() {
+            const priceElements = cartWrapper.querySelectorAll('.price__currency');
+            const totalPriceEl = document.querySelector('.total-price');
+
+            let priceTotal = 0;
+
+            priceElements.forEach(function (item) {
+                const amountEl = item.closest('.cart-item').querySelector('[data-counter]');
+                priceTotal += parseInt(item.innerText) * parseInt(amountEl.innerText);
+            });
+
+            totalPriceEl.innerText = priceTotal;
+        }
+
+        window.addEventListener('click', function (event) {
+            let counter;
+
+            if (event.target.dataset.action === 'plus' || event.target.dataset.action === 'minus') {
+                const counterWrapper = event.target.closest('.counter-wrapper');
+                counter = counterWrapper.querySelector('[data-counter]');
+            }
+
+            if (event.target.dataset.action === 'plus') {
+                counter.innerText = ++counter.innerText;
+            }
+
+            if (event.target.dataset.action === 'minus') {
+                if (parseInt(counter.innerText) > 1) {
+                    counter.innerText = --counter.innerText;
+                } else if (event.target.closest('.cart-wrapper') && parseInt(counter.innerText) === 1) {
+                    event.target.closest('.cart-item').remove();
+                    toggleCartStatus();
+                    calcCartPrice();
+                }
+            }
+
+            if (event.target.hasAttribute('data-action') && event.target.closest('.cart-wrapper')) {
+                calcCartPrice();
+            }
+
+            if (event.target.hasAttribute('data-cart')) {
+                const card = event.target.closest('.card');
+
+                const productInfo = {
+                    id: card.dataset.id,
+                    imgSrc: card.querySelector('.product-img').getAttribute('src'),
+                    title: card.querySelector('.item-title').innerText,
+                    itemsInBox: card.querySelector('[data-items-in-box]').innerText,
+                    weight: card.querySelector('.price__weight').innerText,
+                    price: card.querySelector('.price__currency').innerText,
+                    counter: card.querySelector('[data-counter]').innerText,
+                };
+
+                const itemInCart = cartWrapper.querySelector(`[data-id="${productInfo.id}"]`);
+
+                if (itemInCart) {
+                    const counterElement = itemInCart.querySelector('[data-counter]');
+                    counterElement.innerText = parseInt(counterElement.innerText) + parseInt(productInfo.counter);
+                } else {
+                    const cartItemHTML = `
+                        <div class="cart-item" data-id="${productInfo.id}">
+                            <div class="cart-item__top">
+                                <div class="cart-item__img">
+                                    <img src="${productInfo.imgSrc}" alt="${productInfo.title}">
+                                </div>
+                                <div class="cart-item__desc">
+                                    <div class="cart-item__title">${productInfo.title}</div>
+                                    <div class="cart-item__weight">${productInfo.itemsInBox} / ${productInfo.weight}</div>
+                                    <div class="cart-item__details">
+                                        <div class="items items--small counter-wrapper">
+                                            <div class="items__control" data-action="minus">-</div>
+                                            <div class="items__current" data-counter="">${productInfo.counter}</div>
+                                            <div class="items__control" data-action="plus">+</div>
+                                        </div>
+                                        <div class="price">
+                                            <div class="price__currency">${productInfo.price}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+
+                    cartWrapper.insertAdjacentHTML('beforeend', cartItemHTML);
+                }
+
+                card.querySelector('[data-counter]').innerText = '1';
+
+                toggleCartStatus();
+                calcCartPrice();
+            }
+        });
+    </script>
+</body>
+</html>
